@@ -409,7 +409,7 @@ _userConfig *queryutil.QueryConfig = &queryutil.QueryConfig{
                 // can accept func(db *gorm.DB) *gorm.DB or nil 
                 // if nil , db.Preload("Address")
                 // if nil , db.Preload("Address.User" , db)
-		PreloadList:         map[string]func(db *gorm.DB) *gorm.DB{   // preload list , see Preload("https://gorm.io/docs/preload.html")
+		PreloadList:         map[string]func(db *gorm.DB) *gorm.DB{   // preload list , see [Gorm Preload]("https://gorm.io/docs/preload.html")
                      "Address": nil , 
                      "Address.User":func(db *gorm.DB) *gorm.DB{
                            return db.Where("deleted_time is not null")
