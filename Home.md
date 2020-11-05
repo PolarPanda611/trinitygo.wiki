@@ -263,15 +263,164 @@ atomic_request = true
 ## customize validator
 ## URL query analyzer
 
+* query pattern 
+
+   - = 
+
+e.g : name=xxx => name = 'xxx'
+
    - __like , __ilike
+
+e.g : name__like=xxx  =>  name like '%xxx%'
+e.g : name__ilike=xxx =>  name ilike '%xxx%'
 
    - __in , __notin
 
+e.g : name__in=aaa,bbb,ccc     =>  name in (aaa,bbb,ccc)
+e.g : name__notin=aaa,bbb,ccc  =>  name not in (aaa,bbb,ccc)
+
    - __start , __end
+
+e.g : name__start=2018-11-01     =>  name  >= '2018-11-01 00:00:00'
+e.g : name__end=2018-11-01       =>  name  <= '23:59:59'
 
    - __lt , __lte , __gt , __gte
 
-   - __isnull , __isempty
+e.g : age__lt=10        =>  age  < 10
+e.g : age__lte=10       =>  age  <= 10
+e.g : age__gt=10        =>  age  > 10
+e.g : age__gte=10       =>  age  >= 10
+
+   - __isnull
+
+e.g : delete_time__isnull=true        => delete_time  is null 
+e.g : delete_time__isnull=false        => delete_time  is not null 
+
+   - __isempty
+
+e.g : name__isempty=true        =>  (COALESCE(name::varchar ,'') = '' )  
+e.g : name__isempty=false       =>  (COALESCE(name::varchar ,'') != '' )  
+
+* query keyword 
+
+   - SearchBy
+
+by default : keywords : "SearchBy" 
+
+e.g : 
+```
+// requestURL : ?SearchBy=001 
+// in your repository
+_userConfig *queryutil.QueryConfig = &queryutil.QueryConfig{
+	...
+	SearchByList:        []string{"code","name"}, 
+	...
+}
+
+// Actual filter : ( code ilike '%001%' or name ilike '%001%' )
+```
+   - PageNum
+
+
+by default : keywords : "PageNum" 
+
+   - PageSize
+
+by default : keywords : "PageSize" 
+
+e.g : 
+```
+// requestURL : ?PageSize=40
+// in your repository
+_userConfig *queryutil.QueryConfig = &queryutil.QueryConfig{
+	...
+        PageSize:            20, // default page size 
+	...
+}
+
+// Actual filter : ( limit 40  )
+```
+   - OrderBy
+
+by default : keywords : "OrderBy" 
+
+e.g : 
+```
+// requestURL : ?OrderBy=-code,name
+// in your repository
+_userConfig *queryutil.QueryConfig = &queryutil.QueryConfig{
+	...
+        OrderByList:         []string{"code" , "name"},  // white list for order by 
+	...
+}
+
+// Actual filter : (order by code , name )
+```
+   - PaginationOff
+
+by default : keywords : "PaginationOff" 
+
+if true , not running pagination 
+
+   - customize keywords 
+
+Replace key words with trinitygo.SetKeyword 
+```
+// in your main.go 
+// _searchByKey    string  = "SearchBy"
+// _pageNumKey     string  = "PageNum"
+// _pageSizeKey    string  = "PageSize"
+// _orderByKey     string  = "OrderBy"
+// _paginationOff  string  = "PaginationOff"
+trinitygo.SetKeyword(keyword.Keyword{
+		SearchBy:      "SearchBy",
+		PageNum:       "current",
+		PageSize:      "pageSize",
+		OrderBy:       "OrderBy",
+		PaginationOff: "PaginationOff",
+	})
+```
+
+* filter 
+
+```
+_userConfig *queryutil.QueryConfig = &queryutil.QueryConfig{
+		...
+		FilterList:          []string{"code", "name" , "customize"}, // filter whitelist , only list here can decode from query
+                ...
+                // customize filter 
+                // step 1 : register in FilterList
+                // step 2 : register in FilterCustomizeFunc
+                // the interface{} only support type func(db *gorm.DB, queryValue string) *gorm.DB
+                // the remote FilterCustomizeFunc will be supported 
+		FilterCustomizeFunc: map[string]interface{}{                
+                     "customize" : func(db *gorm.DB, queryValue string) *gorm.DB {
+                           return db.Where("name = ?" , queryValue)
+                     },
+                },
+	}
+```
+
+* preload
+
+```
+_userConfig *queryutil.QueryConfig = &queryutil.QueryConfig{
+		...
+                // can accept func(db *gorm.DB) *gorm.DB or nil 
+                // if nil , db.Preload("Address")
+                // if nil , db.Preload("Address.User" , db)
+		PreloadList:         map[string]func(db *gorm.DB) *gorm.DB{   // preload list , see Preload("https://gorm.io/docs/preload.html")
+                     "Address": nil , 
+                     "Address.User":func(db *gorm.DB) *gorm.DB{
+                           return db.Where("deleted_time is not null")
+                     },
+                }, 
+                ...
+
+	}
+```
+
+
 
 ## model register
 
