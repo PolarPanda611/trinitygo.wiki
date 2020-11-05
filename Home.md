@@ -56,6 +56,7 @@ don't worry about that the handler will not be found when your application start
 eg: check method "GetUserByID" is registered in *userControllerImpl
 
 ``` golang
+// Successful Example 
 $ go run main.go
 ...
 [trinity_test@v1.0][INFO] 2020-11-05 10:13:21.463 booting installing controller start
@@ -77,6 +78,10 @@ $ go run main.go
 [trinity_test@v1.0][INFO] 2020-11-05 10:13:21.482 booting self func checking controller DELETE@/trinity_test/users/:id , func DeleteUserByID checked 
 [trinity_test@v1.0][INFO] 2020-11-05 10:13:21.482 booting self func checking controller DELETE@/trinity_test/users , func MultiDeleteUserByID checked 
 ...
+
+// self check failed example 
+$ go run main.go
+[█████████████████████████                         ] 50% init instance pool[trinity_test@v1.0][FTAL] 2020-11-05 10:17:12.133 booting self func checking controller DELETE@/trinity_test/users , func MultiDeleteUserByID1 not registered , self check failed ...
 
 ```
 ## IOC container & Dependency Injection
