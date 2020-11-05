@@ -28,7 +28,7 @@ $ swag init
 
 ## Declarative router
 * Register Router
-``` Register Router
+``` Golang
 // In your config.yml
 ...
 [app]
@@ -53,6 +53,31 @@ func init() {
 
 ```
 
+* self check 
+``` golang
+$ go run main.go
+...
+[trinity_test@v1.0][INFO] 2020-11-05 10:13:21.463 booting installing controller start
+[trinity_test@v1.0][INFO] 2020-11-05 10:13:21.463 booting installing controller : GET ==> /trinity_test/users/:id  -> GetUserByID ...installed
+[trinity_test@v1.0][INFO] 2020-11-05 10:13:21.463 booting installing controller : GET ==> /trinity_test/users  -> GetUserList ...installed
+[trinity_test@v1.0][INFO] 2020-11-05 10:13:21.463 booting installing controller : POST ==> /trinity_test/users  -> CreateUser ...installed
+[trinity_test@v1.0][INFO] 2020-11-05 10:13:21.463 booting installing controller : PATCH ==> /trinity_test/users/:id  -> UpdateUserByID ...installed
+[trinity_test@v1.0][INFO] 2020-11-05 10:13:21.463 booting installing controller : DELETE ==> /trinity_test/users/:id  -> DeleteUserByID ...installed
+[trinity_test@v1.0][INFO] 2020-11-05 10:13:21.463 booting installing controller : DELETE ==> /trinity_test/users  -> MultiDeleteUserByID ...installed
+[trinity_test@v1.0][INFO] 2020-11-05 10:13:21.479 booting installed 6 controller pool successfully
+[trinity_test@v1.0][INFO] 2020-11-05 10:13:21.479 booting installing instance : *repository.userRepositoryImpl ...installed
+[trinity_test@v1.0][INFO] 2020-11-05 10:13:21.479 booting installing instance : *service.userServiceImpl ...installed
+[trinity_test@v1.0][INFO] 2020-11-05 10:13:21.479 booting installing instance : *http.userControllerImpl ...installed
+[trinity_test@v1.0][INFO] 2020-11-05 10:13:21.479 booting installed 3 instance pool successfully
+[trinity_test@v1.0][INFO] 2020-11-05 10:13:21.479 booting self func checking controller GET@/trinity_test/users/:id , func GetUserByID checked 
+[trinity_test@v1.0][INFO] 2020-11-05 10:13:21.479 booting self func checking controller GET@/trinity_test/users , func GetUserList checked 
+[trinity_test@v1.0][INFO] 2020-11-05 10:13:21.479 booting self func checking controller POST@/trinity_test/users , func CreateUser checked 
+[trinity_test@v1.0][INFO] 2020-11-05 10:13:21.482 booting self func checking controller PATCH@/trinity_test/users/:id , func UpdateUserByID checked 
+[trinity_test@v1.0][INFO] 2020-11-05 10:13:21.482 booting self func checking controller DELETE@/trinity_test/users/:id , func DeleteUserByID checked 
+[trinity_test@v1.0][INFO] 2020-11-05 10:13:21.482 booting self func checking controller DELETE@/trinity_test/users , func MultiDeleteUserByID checked 
+...
+
+```
 ## IOC container & Dependency Injection
 
 ## customize middleware
