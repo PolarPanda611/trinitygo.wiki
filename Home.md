@@ -13,10 +13,12 @@ Table of Contents
 + [code generator](#code-generator)
 
 ## Declarative router
+* Register Router
 
 ## IOC container & Dependency Injection
 
 ## customize middleware
+
 ## customize runtime
 ## atomic request
 ## customize validator
