@@ -29,7 +29,7 @@ $ swag init
 ## Declarative router
 * Register Router
 ``` Golang
-// In your config.yml
+// In your config.toml
 ...
 [app]
 base_url = "/trinity_test"
@@ -249,11 +249,51 @@ type UserController interface {
 }
 ```
 
-## customize middleware
-
-## customize runtime
 ## atomic request
+
+  - atomic_request if true , when the request come in , it will start transaction . and when response successfully, the transaction will auto commit , if failed , the transaction will be rollback .  
+```
+// in your config.toml
+...
+[app]
+atomic_request = true 
+...
+
+```
 ## customize validator
 ## URL query analyzer
+
+   - __like , __ilike
+
+   - __in , __notin
+
+   - __start , __end
+
+   - __lt , __lte , __gt , __gte
+
+   - __isnull , __isempty
+
 ## model register
+
+```
+// In your model.go
+func init() {
+        // the registered model will be auto migrated . 
+        // you can also register the default value . Trinitygo will do the update/insert action . 
+        // the default value should be a pointer of this model . 
+        trinitygo.RegisterModel(&Address{})
+	trinitygo.RegisterModel(&User{},
+		&User{Code: "001"},
+		&User{Code: "002"},
+	)
+}
+
+```
+
 ## code generator
+
+```
+// Model Name should be CamelCase  like User , UserAddress 
+$ trinitygo NewCrud [Your Model Name]
+$ swag init
+```
