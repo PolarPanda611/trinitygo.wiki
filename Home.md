@@ -90,7 +90,7 @@ $ go run main.go
 
 Trinitygo will maintain a sync.Pool to manage the lifecycle of your instance . 
 Each your registered instance will be a pool . 
-Strongly recommend to tag each your instance to avoid circular dependency problem .
+Strongly recommend to tag each your instance to keep your dependency relationship is 1:1  .
 
 ```golang 
 func init() {
@@ -103,6 +103,63 @@ func init() {
         
 	
 }
+```
+
+* dependency injection
+
+** autowired = true , 
+
+the trinitygo will inject the instance for you . 
+
+** resource tag 
+
+*** if you set resource tag 
+
+the trinitygo will inject the instance with this tag name . 
+
+*** if you not set resource tag 
+
+if the type is struct or pointer , the trinitygo will inject the instance with this type. 
+if the type is interface , the trinitygo will inject the instance who implement this interface . 
+
+```golang
+// only autowired = true , the trinitygo will inject the instance for you . 
+// if you set resource tag ,  the trinitygo will inject the instance with this tag name . 
+// if you not set resource tag , the trinitygo will inject the instance with has the same type 
+//  
+type userControllerImpl struct {
+	UserSrv service.UserService `autowired:"true" resource:"UserService"`
+	Tctx    application.Context `autowired:"true" transaction:"true"`
+}
+```
+
+* circular dependency 
+
+the trinitygo will detect the circular dependency and inject them with themselves . 
+
+```
+// error case 
+...
+type userServiceImpl struct {
+	UserRepo repository.UserRepository `autowired:"true"  resource:"UserRepository"`
+        AddressSrv  AddressService         `autowired:"true"  resource:"AddressService"`
+	Tctx     application.Context       `autowired:"true"`
+}
+
+type addressServiceImpl struct {
+        UserSrv  UserService               `autowired:"true"  resource:"UserService"`
+	UserRepo repository.UserRepository `autowired:"true"  resource:"UserRepository"`
+	Tctx     application.Context       `autowired:"true"`
+}
+
+// userServiceImpl 0x0001    ==> addressServiceImpl  0x0002
+// addressServiceImpl 0x0002 ==> userServiceImpl 0x0001
+
+// execution e.g :
+// addressServiceImpl.UserSrv.AddressSrv.UserSrv.AddressSrv.UserSrv
+// = 0x0002.0x0001.0x0002.0x0001.0x0002
+...
+
 ```
 
 ## customize middleware
