@@ -2,6 +2,7 @@ Welcome to the trinitygo wiki!
 
 Table of Contents
 =================
++ [Installation](#installation)
 + [Declarative router](#declarative-router)
 + [IOC container & Dependency Injection](#dependency-injection)
 + [customize middleware](#customize-middleware)
@@ -11,6 +12,19 @@ Table of Contents
 + [URL query analyzer](#url-query-analyzer)
 + [model register](#model-register)
 + [code generator](#code-generator)
+
+## Installation
+
+```bash
+$ go get github.com/PolarPanda611/trinitygo/trinitygo
+$ trinitygo NewHttp [Your Project Name]
+$ cd [Your Project Name] 
+$ trinitygo NewCrud [Your Model Name]
+$ swag init
+
+// start your journey in Trinity
+// you can check the demo under example folder 
+```
 
 ## Declarative router
 * Register Router
