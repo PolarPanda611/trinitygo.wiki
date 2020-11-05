@@ -94,7 +94,7 @@ Strongly recommend to tag each your instance to avoid circular dependency proble
 
 ```golang 
 func init() {
-        // 
+        // Register Controller will also register the controller instance to IOC container
         trinitygo.RegisterController("/users", userControllerImpl{})
 
         // 1. passing your instance 
