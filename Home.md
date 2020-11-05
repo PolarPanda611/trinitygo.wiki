@@ -111,7 +111,7 @@ func init() {
 
      - the trinitygo will inject the instance for you . 
 
-  -resource tag 
+  - resource tag 
 
      - if you set resource tag 
 
