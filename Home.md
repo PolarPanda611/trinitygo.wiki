@@ -176,27 +176,47 @@ When find the dependency injection from IOC container , it is O(1) .
 * param inject 
 
   - path_param
+
     e.g : 
+
     router : /user/:id
+
     requestURL : /user/1
+
     Inject : 
+
         ID  string `path_param:"id"`   == > will get id from the router definition "/user/:id"  ,ID = "1"
 
   - query_param
+
     e.g : 
+
        router : /user/:id
+
        requestURL : /user/1?name=daniel&code=0001
+
        Inject : 
+
           Name  string `query_param:"name"`   == > will get name from query   , Name = "name" 
+
           Query string `query_param:""`       == > will get full from query   , Query = "name=daniel&code=0001"
+
   - body_param
+
     e.g : 
+
        requestbody : {"name":"daniel","code":"0001"}
+
        Inject : 
+
            Body string `body_param:""`          ==> will get full from body , body = "{\"name\":\"daniel\",\"code\":\"0001\"}"
+
            Body model.User `body_param:""`      ==> will get full from body , body = User{Name:"daniel",Code:"0001"}"
+
            Body map[string]interface{} `body_param:""`      ==> will get full from body , body = map[string]interface{}{Name:"daniel",Code:"0001"}
+
            Name string `body_param:"name"`     ==> will get name from body , Name = "daniel"
+
   - type convert
 
     according your type for the param , the trinitygo will try to convert to the source data to the target type .
