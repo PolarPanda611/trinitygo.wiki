@@ -35,7 +35,11 @@ $ swag init
 base_url = "/trinity_test"
 ...
 
-/// In your controller 
+// In your controller 
+// don't worry about that the handler will not be found 
+// when your application starting, the trinitygo will check if 
+// the method is register in your handler .
+// eg: check method "GetUserByID" is registered in *userControllerImpl
 func init() {
 	trinitygo.RegisterController("/users", userControllerImpl{},
 		application.NewRequestMapping(httputil.GET, "/:id", "GetUserByID"),        // GET /trinity_test/users/:id => userControllerImpl.GetUserByID
