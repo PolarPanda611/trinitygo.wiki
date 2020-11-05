@@ -29,16 +29,24 @@ $ swag init
 ## Declarative router
 * Register Router
 ``` Register Router
+// In your config.yml
+...
+[app]
+base_url = "/trinity_test"
+...
+
+/// In your controller 
 func init() {
 	trinitygo.RegisterController("/users", userControllerImpl{},
-		application.NewRequestMapping(httputil.GET, "/:id", "GetUserByID"),
-		application.NewRequestMapping(httputil.GET, "", "GetUserList"),
-		application.NewRequestMapping(httputil.POST, "", "CreateUser"),
-		application.NewRequestMapping(httputil.PATCH, "/:id", "UpdateUserByID"),
-		application.NewRequestMapping(httputil.DELETE, "/:id", "DeleteUserByID"),
-		application.NewRequestMapping(httputil.DELETE, "", "MultiDeleteUserByID"),
+		application.NewRequestMapping(httputil.GET, "/:id", "GetUserByID"),        // GET /trinity_test/users/:id => userControllerImpl.GetUserByID
+		application.NewRequestMapping(httputil.GET, "", "GetUserList"),            // GET /trinity_test/users => userControllerImpl.GetUserList
+		application.NewRequestMapping(httputil.POST, "", "CreateUser"),            // POST /trinity_test/users => userControllerImpl.CreateUser
+		application.NewRequestMapping(httputil.PATCH, "/:id", "UpdateUserByID"),   // PATCH /trinity_test/users/:id => userControllerImpl.UpdateUserByID
+		application.NewRequestMapping(httputil.DELETE, "/:id", "DeleteUserByID"),  // DELETE /trinity_test/users/:id => userControllerImpl.DeleteUserByID
+		application.NewRequestMapping(httputil.DELETE, "", "MultiDeleteUserByID"), // DELETE /trinity_test/users => userControllerImpl.MultiDeleteUserByID
 	)
 }
+
 ```
 
 ## IOC container & Dependency Injection
