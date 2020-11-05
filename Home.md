@@ -86,6 +86,25 @@ $ go run main.go
 ```
 ## IOC container & Dependency Injection
 
+* register your instance
+
+Trinitygo will maintain a sync.Pool to manage the lifecycle of your instance . 
+Each your registered instance will be a pool . 
+Strongly recommend to tag each your instance to avoid circular dependency problem .
+
+```golang 
+func init() {
+        // 
+        trinitygo.RegisterController("/users", userControllerImpl{})
+
+        // 1. passing your instance 
+        // 2. resource tag for your instance -- optional
+	trinitygo.RegisterInstance(userServiceImpl{}, "UserService")
+        
+	
+}
+```
+
 ## customize middleware
 
 ## customize runtime
