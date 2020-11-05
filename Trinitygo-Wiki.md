@@ -269,6 +269,10 @@ atomic_request = true
 
 e.g : name=xxx => name = 'xxx'
 
+   - embedded =
+
+e.g : company__code=001 =>  company_id in ( select id from trinity_company where code = 001 ) 
+
    - __like , __ilike
 
 e.g : name__like=xxx  =>  name like '%xxx%'
