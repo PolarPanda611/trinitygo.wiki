@@ -14,6 +14,18 @@ Table of Contents
 
 ## Declarative router
 * Register Router
+``` Register Router
+func init() {
+	trinitygo.RegisterController("/users", userControllerImpl{},
+		application.NewRequestMapping(httputil.GET, "/:id", "GetUserByID"),
+		application.NewRequestMapping(httputil.GET, "", "GetUserList"),
+		application.NewRequestMapping(httputil.POST, "", "CreateUser"),
+		application.NewRequestMapping(httputil.PATCH, "/:id", "UpdateUserByID"),
+		application.NewRequestMapping(httputil.DELETE, "/:id", "DeleteUserByID"),
+		application.NewRequestMapping(httputil.DELETE, "", "MultiDeleteUserByID"),
+	)
+}
+```
 
 ## IOC container & Dependency Injection
 
