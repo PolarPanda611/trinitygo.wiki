@@ -107,20 +107,20 @@ func init() {
 
 * dependency injection
 
-** autowired = true , 
+  - autowired = true , 
 
-the trinitygo will inject the instance for you . 
+     - the trinitygo will inject the instance for you . 
 
-** resource tag 
+  -resource tag 
 
-*** if you set resource tag 
+     - if you set resource tag 
 
-the trinitygo will inject the instance with this tag name . 
+     - trinitygo will inject the instance with this tag name . 
 
-*** if you not set resource tag 
+     - if you not set resource tag 
 
-if the type is struct or pointer , the trinitygo will inject the instance with this type. 
-if the type is interface , the trinitygo will inject the instance who implement this interface . 
+        - if the type is struct or pointer , the trinitygo will inject the instance with this type. 
+        - if the type is interface , the trinitygo will inject the instance who implement this interface . 
 
 ```golang
 // only autowired = true , the trinitygo will inject the instance for you . 
