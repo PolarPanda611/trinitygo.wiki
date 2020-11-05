@@ -52,7 +52,9 @@ func init() {
 * self check 
 
 don't worry about that the handler will not be found when your application starting, the trinitygo will check if the method is register in your handler .
+
 eg: check method "GetUserByID" is registered in *userControllerImpl
+
 ``` golang
 $ go run main.go
 ...
