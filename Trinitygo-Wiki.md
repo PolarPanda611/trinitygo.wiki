@@ -177,6 +177,7 @@ When find the dependency injection from IOC container , it is O(1) .
 
   - path_param
 
+```
     e.g : 
 
     router : /user/:id
@@ -186,9 +187,10 @@ When find the dependency injection from IOC container , it is O(1) .
     Inject : 
 
         ID  string `path_param:"id"`   == > will get id from the router definition "/user/:id"  ,ID = "1"
-
+```
   - query_param
 
+```
     e.g : 
 
        router : /user/:id
@@ -200,11 +202,13 @@ When find the dependency injection from IOC container , it is O(1) .
           Name  string `query_param:"name"`   == > will get name from query   , Name = "name" 
 
           Query string `query_param:""`       == > will get full from query   , Query = "name=daniel&code=0001"
+```
 
   - body_param
 
     the trinitygo will read the copy of the body buffer , so you still can read the body data if you want in your service .
 
+```
     e.g : 
 
        requestbody : {"name":"daniel","code":"0001"}
@@ -218,7 +222,7 @@ When find the dependency injection from IOC container , it is O(1) .
            Body map[string]interface{} `body_param:""`      ==> will get full from body , body = map[string]interface{}{Name:"daniel",Code:"0001"}
 
            Name string `body_param:"name"`     ==> will get name from body , Name = "daniel"
-
+```
   - type convert
 
     according your type for the param , the trinitygo will try to convert to the source data to the target type .
@@ -267,52 +271,68 @@ atomic_request = true
 
    - = 
 
+```
 e.g : name=xxx => name = 'xxx'
+```
 
    - embedded =
 
+```
 e.g : company__code=001 =>  company_id in ( select id from trinity_company where code = 001 ) 
+```
 
    - __like , __ilike
 
+```
 e.g : name__like=xxx  =>  name like '%xxx%'
 e.g : name__ilike=xxx =>  name ilike '%xxx%'
+```
 
    - __in , __notin
 
+```
 e.g : name__in=aaa,bbb,ccc     =>  name in (aaa,bbb,ccc)
 e.g : name__notin=aaa,bbb,ccc  =>  name not in (aaa,bbb,ccc)
+```
 
    - __start , __end
 
+```
 e.g : name__start=2018-11-01     =>  name  >= '2018-11-01 00:00:00'
 e.g : name__end=2018-11-01       =>  name  <= '23:59:59'
+```
 
    - __lt , __lte , __gt , __gte
 
+```
 e.g : age__lt=10        =>  age  < 10
 e.g : age__lte=10       =>  age  <= 10
 e.g : age__gt=10        =>  age  > 10
 e.g : age__gte=10       =>  age  >= 10
+```
 
    - __isnull
 
+```
 e.g : delete_time__isnull=true        => delete_time  is null 
 e.g : delete_time__isnull=false        => delete_time  is not null 
+```
 
    - __isempty
 
+```
 e.g : name__isempty=true        =>  (COALESCE(name::varchar ,'') = '' )  
 e.g : name__isempty=false       =>  (COALESCE(name::varchar ,'') != '' )  
+```
 
 * query keyword 
 
    - SearchBy
 
+```
 by default : keywords : "SearchBy" 
 
 e.g : 
-```
 // requestURL : ?SearchBy=001 
 // in your repository
 _userConfig *queryutil.QueryConfig = &queryutil.QueryConfig{
@@ -325,15 +345,16 @@ _userConfig *queryutil.QueryConfig = &queryutil.QueryConfig{
 ```
    - PageNum
 
-
+```
 by default : keywords : "PageNum" 
+```
 
    - PageSize
 
+```
 by default : keywords : "PageSize" 
 
 e.g : 
-```
 // requestURL : ?PageSize=40
 // in your repository
 _userConfig *queryutil.QueryConfig = &queryutil.QueryConfig{
@@ -346,10 +367,10 @@ _userConfig *queryutil.QueryConfig = &queryutil.QueryConfig{
 ```
    - OrderBy
 
+```
 by default : keywords : "OrderBy" 
 
 e.g : 
-```
 // requestURL : ?OrderBy=-code,name
 // in your repository
 _userConfig *queryutil.QueryConfig = &queryutil.QueryConfig{
@@ -362,6 +383,7 @@ _userConfig *queryutil.QueryConfig = &queryutil.QueryConfig{
 ```
    - PaginationOff
 
+```
 by default : keywords : "PaginationOff" 
 
 if true , not running pagination 
@@ -369,7 +391,7 @@ if true , not running pagination
    - customize keywords 
 
 Replace key words with trinitygo.SetKeyword 
-```
+
 // in your main.go 
 // _searchByKey    string  = "SearchBy"
 // _pageNumKey     string  = "PageNum"
