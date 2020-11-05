@@ -274,7 +274,6 @@ atomic_request = true
 ```
 e.g : name=xxx => name = 'xxx'
 ```
-
    - embedded =
 
 ```
