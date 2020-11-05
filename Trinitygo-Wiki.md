@@ -279,7 +279,6 @@ e.g : name=xxx => name = 'xxx'
 ```
 e.g : company__code=001 =>  company_id in ( select id from trinity_company where code = 001 ) 
 ```
-
    - __like , __ilike
 
 ```
