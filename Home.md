@@ -203,6 +203,8 @@ When find the dependency injection from IOC container , it is O(1) .
 
   - body_param
 
+    the trinitygo will read the copy of the body buffer , so you still can read the body data if you want in your service .
+
     e.g : 
 
        requestbody : {"name":"daniel","code":"0001"}
